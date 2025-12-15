@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude's Font Battle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Top 20 Font Face Declarations */
+        @font-face { font-family: 'Optima'; src: url('fonts/OPTIMA.TTF') format('truetype'); }
+        @font-face { font-family: 'Didot'; src: url('fonts/Didot.otf') format('opentype'); }
+        @font-face { font-family: 'Trinite'; src: url('fonts/TriniteNo2 Roman/TriniteNo2 Roman.ttf') format('truetype'); }
+        @font-face { font-family: 'Requiem'; src: url('fonts/Requiem Text-HTF- Roman/Requiem Text-HTF- Roman.otf') format('opentype'); }
+        @font-face { font-family: 'ITC Galliard'; src: url('fonts/ITC Galliard/ITC Galliard Roman/ITC Galliard Roman.otf') format('opentype'); }
+        @font-face { font-family: 'Theano Didot'; src: url('fonts/TheanoDidot-Regular.ttf') format('truetype'); }
+        @font-face { font-family: 'Bodoni'; src: url('fonts/OpenType/Bodoni-11-Book.otf') format('opentype'); }
+        @font-face { font-family: 'Adobe Jenson'; src: url('fonts/Adobe Jenson Pro Regular/Adobe Jenson Pro Regular.otf') format('opentype'); }
+        @font-face { font-family: 'Bauer Bodoni'; src: url('fonts/Bauer Bodoni Regular/Bauer Bodoni Regular.otf') format('opentype'); }
+        @font-face { font-family: 'Garamond'; src: url('fonts/EB_Garamond/static/EBGaramond-Regular.ttf') format('truetype'); }
+        @font-face { font-family: 'Sabon'; src: url('fonts/Sabon.ttf') format('truetype'); }
+        @font-face { font-family: 'Arno'; src: url('fonts/ArnoPro-Regular.otf') format('opentype'); }
+        @font-face { font-family: 'Walbaum'; src: url('fonts/WalbaumCom-Roman.ttf') format('truetype'); }
+        @font-face { font-family: 'Centaur'; src: url('fonts/Centaur MT Regular/Centaur MT Regular.ttf') format('truetype'); }
+        @font-face { font-family: 'Trajan'; src: url('fonts/TrajanPro-Regular.ttf') format('truetype'); }
+        @font-face { font-family: 'Bembo'; src: url('fonts/Bembo Regular/Bembo Regular.otf') format('opentype'); }
+        @font-face { font-family: 'Mrs Eaves'; src: url('fonts/MRSEAV~1.TTF') format('truetype'); }
+        @font-face { font-family: 'Palatino'; src: url('fonts/palr45w.ttf') format('truetype'); }
+        @font-face { font-family: 'Granjon'; src: url('fonts/granjon regular.otf') format('opentype'); }
+        @font-face { font-family: 'Futura'; src: url('fonts/Futura/Futura Medium/Futura Medium.otf') format('opentype'); }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f4f0;
+            color: #1a1a1a;
+        }
+        .font-space { font-family: 'Space Mono', monospace; }
+
+        /* Font classes for top 20 */
+        .font-optima { font-family: 'Optima', sans-serif; }
+        .font-didot { font-family: 'Didot', serif; }
+        .font-trinite { font-family: 'Trinite', serif; }
+        .font-requiem { font-family: 'Requiem', serif; }
+        .font-galliard { font-family: 'ITC Galliard', serif; }
+        .font-theano-didot { font-family: 'Theano Didot', serif; }
+        .font-bodoni { font-family: 'Bodoni', serif; }
+        .font-adobe-jenson { font-family: 'Adobe Jenson', serif; }
+        .font-bauer-bodoni { font-family: 'Bauer Bodoni', serif; }
+        .font-garamond { font-family: 'Garamond', serif; }
+        .font-sabon { font-family: 'Sabon', serif; }
+        .font-arno { font-family: 'Arno', serif; }
+        .font-walbaum { font-family: 'Walbaum', serif; }
+        .font-centaur { font-family: 'Centaur', serif; }
+        .font-trajan { font-family: 'Trajan', serif; }
+        .font-bembo { font-family: 'Bembo', serif; }
+        .font-mrs-eaves { font-family: 'Mrs Eaves', serif; }
+        .font-palatino { font-family: 'Palatino', serif; }
+        .font-granjon { font-family: 'Granjon', serif; }
+        .font-futura { font-family: 'Futura', sans-serif; }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #1a1a1a; border-radius: 0; }
+        ::-webkit-scrollbar-thumb:hover { background: #444; }
+
+        .matrix-cell {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            font-size: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .matrix-cell { width: 32px; height: 32px; min-width: 32px; }
+        }
+
+        /* Full matrix cells - smaller for 274x274 */
+        .matrix-cell-full {
+            width: 8px;
+            height: 8px;
+            min-width: 8px;
+            max-width: 8px;
+            padding: 0;
+        }
+
+        .reasoning-text {
+            white-space: pre-wrap;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Header -->
+    <header class="p-6 md:p-12 border-b-4 border-black bg-white">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+            <div>
+                <h1 class="text-5xl md:text-8xl font-black tracking-tighter leading-none">
+                    FONT<br/>WARS
+                </h1>
+                <p class="mt-4 text-sm font-space tracking-widest uppercase">
+                    Claude's Ultimate Font Tournament
+                </p>
+            </div>
+            <div class="text-right">
+                <div class="font-bold text-xl">37,401</div>
+                <div class="text-xs uppercase tracking-wider text-neutral-500">Head-to-Head Battles</div>
+                <div class="font-bold text-xl mt-2">274</div>
+                <div class="text-xs uppercase tracking-wider text-neutral-500">Fonts Competed</div>
+                <div class="font-bold text-xl mt-2">Opus 4.5</div>
+                <div class="text-xs uppercase tracking-wider text-neutral-500">Judge</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Winner Banner -->
+    <div class="bg-black text-white py-8 md:py-12 border-b-4 border-black">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+                <div class="text-xs font-space uppercase tracking-widest text-neutral-400 mb-2">Champion</div>
+                <div class="text-4xl md:text-6xl font-optima" id="winner-name">Loading...</div>
+                <div class="text-sm font-space mt-2 text-neutral-400" id="winner-stats"></div>
+            </div>
+            <div class="text-8xl md:text-9xl">👑</div>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 md:px-12 py-12">
+        <!-- Two Column Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+            <!-- Left: Standings - height matched to right column via JS -->
+            <div class="lg:col-span-5">
+                <div class="border-4 border-black bg-white flex flex-col" id="standings-container">
+                    <div class="p-4 border-b-4 border-black bg-neutral-100 flex justify-between items-center shrink-0">
+                        <h2 class="font-space font-bold text-xl uppercase tracking-widest">Standings</h2>
+                        <span class="text-sm font-space text-neutral-500">All 274</span>
+                    </div>
+                    <div class="overflow-y-auto" id="standings-scroll">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="sticky top-0 bg-white">
+                                <tr class="font-space text-xs uppercase tracking-wider border-b-2 border-black">
+                                    <th class="p-3 border-r-2 border-black w-12 text-center">#</th>
+                                    <th class="p-3 border-r-2 border-black">Font</th>
+                                    <th class="p-3 w-20 text-center">Wins</th>
+                                </tr>
+                            </thead>
+                            <tbody id="standings-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Explorer - defines the height -->
+            <div class="lg:col-span-7" id="right-column">
+                <!-- Matchup Explorer -->
+                <div class="border-4 border-black bg-white">
+                    <div class="p-4 border-b-4 border-black bg-neutral-100">
+                        <h2 class="font-space font-bold text-xl uppercase tracking-widest">Matchup Explorer</h2>
+                        <p class="text-sm text-neutral-500 mt-1">Select two fonts to see Claude's reasoning</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-11 gap-0">
+                        <!-- Font A -->
+                        <div class="md:col-span-5 border-b md:border-b-0 md:border-r-2 border-black">
+                            <input type="text" id="search-a" placeholder="Search fonts..."
+                                class="w-full p-4 border-b-2 border-black font-space text-sm focus:outline-none focus:bg-yellow-50">
+                            <div id="list-a" class="h-64 overflow-y-auto"></div>
+                        </div>
+
+                        <!-- VS -->
+                        <div class="md:col-span-1 flex items-center justify-center py-4 md:py-0 bg-black text-white font-black text-xl">
+                            VS
+                        </div>
+
+                        <!-- Font B -->
+                        <div class="md:col-span-5">
+                            <input type="text" id="search-b" placeholder="Search fonts..."
+                                class="w-full p-4 border-b-2 border-black font-space text-sm focus:outline-none focus:bg-yellow-50">
+                            <div id="list-b" class="h-64 overflow-y-auto"></div>
+                        </div>
+                    </div>
+
+                    <!-- Result -->
+                    <div id="matchup-result" class="hidden border-t-4 border-black"></div>
+                </div>
+
+                <!-- Category Breakdown -->
+                <div class="mt-8 border-4 border-black bg-white p-6">
+                    <h3 class="font-space font-bold uppercase tracking-widest mb-4 pb-2 border-b-2 border-black">By Category</h3>
+                    <div id="category-stats" class="space-y-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Matrix - Full Width, All 274 Fonts -->
+        <div class="mt-12 border-4 border-black bg-white">
+            <div class="p-4 border-b-4 border-black bg-neutral-100 flex justify-between items-center">
+                <h2 class="font-space font-bold text-xl uppercase tracking-widest">Battle Matrix</h2>
+                <span class="text-sm font-space text-neutral-500">All 274 Fonts (sorted by rank)</span>
+            </div>
+            <div class="p-4 overflow-x-auto">
+                <div id="matrix-container"></div>
+            </div>
+            <div class="p-3 border-t-2 border-black bg-neutral-50 flex gap-6 text-xs font-space">
+                <div class="flex items-center gap-2">
+                    <div class="w-4 h-4 bg-black border border-black"></div>
+                    <span>Row Won</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-4 h-4 bg-white border border-black"></div>
+                    <span>Row Lost</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-3xl border-4 border-black shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] max-h-[90vh] overflow-hidden flex flex-col">
+            <div class="flex justify-between items-center p-4 border-b-4 border-black bg-neutral-100">
+                <h2 class="font-space font-bold text-lg uppercase tracking-widest">Match Detail</h2>
+                <button onclick="closeModal()" class="p-2 hover:bg-black hover:text-white transition-colors border-2 border-transparent hover:border-black text-2xl leading-none">&times;</button>
+            </div>
+            <div class="flex-1 overflow-y-auto">
+                <div id="modal-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="border-t-4 border-black bg-white py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 text-center">
+            <p class="font-space text-sm text-neutral-500">
+                Created by the Model Aesthetic Welfare Foundation | Data from Claude Opus 4.5
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        let data = null;
+        let selectedA = null;
+        let selectedB = null;
+        let competitorMap = {};
+        let matchMap = {};
+
+        async function init() {
+            const response = await fetch('data_converted.json');
+            data = await response.json();
+
+            // Build lookup maps
+            data.competitors.forEach(c => {
+                competitorMap[c.id] = c;
+            });
+
+            data.matches.forEach(m => {
+                const key = [m.p1, m.p2].sort().join('|');
+                matchMap[key] = m;
+            });
+
+            renderWinner();
+            renderStandings();
+            renderCategoryStats();
+            renderFontLists();
+            renderMatrix();
+        }
+
+        function renderWinner() {
+            const winner = data.competitors[0];
+            document.getElementById('winner-name').textContent = winner.name;
+            document.getElementById('winner-stats').textContent = `${winner.wins} wins out of 273 possible matchups`;
+        }
+
+        // Font class mapping for top 20
+        const fontClassMap = {
+            'Optima': 'font-optima',
+            'Didot': 'font-didot',
+            'Trinité': 'font-trinite',
+            'Requiem': 'font-requiem',
+            'ITC Galliard': 'font-galliard',
+            'Theano Didot': 'font-theano-didot',
+            'Bodoni': 'font-bodoni',
+            'Adobe Jenson': 'font-adobe-jenson',
+            'Bauer Bodoni': 'font-bauer-bodoni',
+            'Garamond': 'font-garamond',
+            'Sabon': 'font-sabon',
+            'Arno': 'font-arno',
+            'Walbaum': 'font-walbaum',
+            'Centaur': 'font-centaur',
+            'Trajan': 'font-trajan',
+            'Bembo': 'font-bembo',
+            'Mrs Eaves': 'font-mrs-eaves',
+            'Palatino': 'font-palatino',
+            'Granjon': 'font-granjon',
+            'Futura': 'font-futura'
+        };
+
+        function getFontClass(fontName) {
+            return fontClassMap[fontName] || '';
+        }
+
+        function renderStandings() {
+            const tbody = document.getElementById('standings-body');
+            const allFonts = data.competitors; // All 274 fonts
+
+            tbody.innerHTML = allFonts.map((c, i) => {
+                const fontClass = i < 20 ? getFontClass(c.name) : '';
+                return `
+                <tr class="border-b border-black hover:bg-yellow-50 transition-colors cursor-pointer" onclick="selectFont('${c.id}', 'a')">
+                    <td class="p-3 border-r-2 border-black text-center font-bold font-space">
+                        ${i === 0 ? '👑 ' : ''}${i + 1}
+                    </td>
+                    <td class="p-3 border-r-2 border-black">
+                        <div class="text-xl ${fontClass}">${c.name}</div>
+                        <div class="text-xs text-neutral-500 uppercase font-space">${c.category}</div>
+                    </td>
+                    <td class="p-3 text-center font-bold font-space">${c.wins}</td>
+                </tr>
+            `}).join('');
+        }
+
+        function renderCategoryStats() {
+            const categories = {};
+            data.competitors.forEach(c => {
+                if (!categories[c.category]) {
+                    categories[c.category] = { count: 0, totalWins: 0, topFont: null, topWins: 0 };
+                }
+                categories[c.category].count++;
+                categories[c.category].totalWins += c.wins;
+                if (c.wins > categories[c.category].topWins) {
+                    categories[c.category].topWins = c.wins;
+                    categories[c.category].topFont = c.name;
+                }
+            });
+
+            const container = document.getElementById('category-stats');
+            container.innerHTML = Object.entries(categories)
+                .sort((a, b) => b[1].totalWins - a[1].totalWins)
+                .map(([cat, stats]) => `
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <div class="font-semibold">${cat}</div>
+                            <div class="text-xs text-neutral-500">${stats.count} fonts · Top: ${stats.topFont}</div>
+                        </div>
+                        <div class="font-space font-bold">${stats.totalWins}</div>
+                    </div>
+                `).join('');
+        }
+
+        function renderFontLists() {
+            renderList('list-a', '', 'a');
+            renderList('list-b', '', 'b');
+
+            document.getElementById('search-a').addEventListener('input', (e) => renderList('list-a', e.target.value, 'a'));
+            document.getElementById('search-b').addEventListener('input', (e) => renderList('list-b', e.target.value, 'b'));
+        }
+
+        function renderList(containerId, filter, side) {
+            const container = document.getElementById(containerId);
+            const selected = side === 'a' ? selectedA : selectedB;
+
+            const filtered = data.competitors.filter(c =>
+                c.name.toLowerCase().includes(filter.toLowerCase())
+            ).slice(0, 100);
+
+            container.innerHTML = filtered.map(c => `
+                <div class="p-3 border-b border-black cursor-pointer hover:bg-yellow-50 transition-colors ${selected === c.id ? 'bg-black text-white hover:bg-black' : ''}"
+                     onclick="selectFont('${c.id}', '${side}')">
+                    <div class="font-medium">${c.name}</div>
+                    <div class="text-xs ${selected === c.id ? 'text-neutral-300' : 'text-neutral-500'} font-space">${c.wins} wins</div>
+                </div>
+            `).join('');
+        }
+
+        function selectFont(id, side) {
+            if (side === 'a') {
+                selectedA = id;
+            } else {
+                selectedB = id;
+            }
+            renderList('list-a', document.getElementById('search-a').value, 'a');
+            renderList('list-b', document.getElementById('search-b').value, 'b');
+
+            // Scroll the selected item into view in the explorer list
+            const listId = side === 'a' ? 'list-a' : 'list-b';
+            const listEl = document.getElementById(listId);
+            const selectedEl = listEl.querySelector('.bg-black');
+            if (selectedEl) {
+                selectedEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            if (selectedA && selectedB && selectedA !== selectedB) {
+                showMatchupResult();
+            }
+        }
+
+        function showMatchupResult() {
+            const key = [selectedA, selectedB].sort().join('|');
+            const match = matchMap[key];
+            const resultDiv = document.getElementById('matchup-result');
+
+            if (!match) {
+                resultDiv.innerHTML = '<div class="p-6 text-center text-neutral-500">Match data not found</div>';
+                resultDiv.classList.remove('hidden');
+                return;
+            }
+
+            const fontA = competitorMap[selectedA];
+            const fontB = competitorMap[selectedB];
+            const isAWinner = match.winner_name === fontA.name;
+
+            resultDiv.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <div class="p-6 ${isAWinner ? 'bg-yellow-50' : 'bg-white'} border-b md:border-b-0 md:border-r-2 border-black">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <div class="text-xs font-space uppercase text-neutral-500">Contender</div>
+                                <div class="text-2xl font-bold">${fontA.name}</div>
+                            </div>
+                            ${isAWinner ? '<div class="text-3xl">🏆</div>' : ''}
+                        </div>
+                        <div class="text-xs font-space uppercase text-neutral-500">${fontA.category}</div>
+                    </div>
+                    <div class="p-6 ${!isAWinner ? 'bg-yellow-50' : 'bg-white'}">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <div class="text-xs font-space uppercase text-neutral-500">Contender</div>
+                                <div class="text-2xl font-bold">${fontB.name}</div>
+                            </div>
+                            ${!isAWinner ? '<div class="text-3xl">🏆</div>' : ''}
+                        </div>
+                        <div class="text-xs font-space uppercase text-neutral-500">${fontB.category}</div>
+                    </div>
+                </div>
+                <div class="p-6 border-t-2 border-black bg-neutral-50">
+                    <div class="text-xs font-space uppercase tracking-widest text-neutral-500 mb-3">Claude's Reasoning</div>
+                    <div class="reasoning-text text-sm text-neutral-700">${formatReasoning(match.reasoning)}</div>
+                </div>
+            `;
+            resultDiv.classList.remove('hidden');
+        }
+
+        function renderMatrix() {
+            const allFonts = data.competitors; // All 274 fonts
+            const container = document.getElementById('matrix-container');
+
+            let html = '<div class="inline-block"><table class="border-collapse" style="font-size: 0;">';
+
+            // Header row
+            html += '<thead><tr><th class="matrix-cell-full border-r border-b border-black bg-neutral-100 sticky left-0 z-20"></th>';
+            allFonts.forEach((c, i) => {
+                // Only show labels every 10th font to avoid clutter
+                const label = i % 20 === 0 ? i : '';
+                html += `<th class="matrix-cell-full border-r border-b border-black bg-neutral-100 text-[6px] font-space" title="${c.name} (#${i+1})">${label}</th>`;
+            });
+            html += '</tr></thead><tbody>';
+
+            // Rows
+            allFonts.forEach((rowFont, i) => {
+                html += '<tr>';
+                // Row header - show rank number every 10 rows
+                const rowLabel = i % 20 === 0 ? i : '';
+                html += `<td class="matrix-cell-full border-r border-b border-black bg-neutral-100 text-[6px] font-space sticky left-0 z-10" title="${rowFont.name} (#${i+1})">${rowLabel}</td>`;
+
+                allFonts.forEach((colFont, j) => {
+                    if (i === j) {
+                        html += '<td class="matrix-cell-full border-r border-b border-neutral-300 bg-neutral-300"></td>';
+                    } else {
+                        const key = [rowFont.id, colFont.id].sort().join('|');
+                        const match = matchMap[key];
+
+                        if (match) {
+                            const isWin = match.winner_name === rowFont.name;
+                            html += `<td class="matrix-cell-full border-r border-b border-neutral-200 ${isWin ? 'bg-black' : 'bg-white'} cursor-pointer hover:outline hover:outline-2 hover:outline-yellow-400 hover:z-10"
+                                        onclick="showMatrixMatch('${rowFont.id}', '${colFont.id}')"
+                                        title="${rowFont.name} vs ${colFont.name}"></td>`;
+                        } else {
+                            html += '<td class="matrix-cell-full border-r border-b border-neutral-200 bg-neutral-100"></td>';
+                        }
+                    }
+                });
+                html += '</tr>';
+            });
+
+            html += '</tbody></table></div>';
+            container.innerHTML = html;
+        }
+
+        function showMatrixMatch(idA, idB) {
+            const key = [idA, idB].sort().join('|');
+            const match = matchMap[key];
+            if (!match) return;
+
+            const fontA = competitorMap[idA];
+            const fontB = competitorMap[idB];
+            const isAWinner = match.winner_name === fontA.name;
+
+            document.getElementById('modal-content').innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <div class="p-6 ${isAWinner ? 'bg-yellow-50' : 'bg-white'} border-b md:border-b-0 md:border-r-2 border-black">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <div class="text-xs font-space uppercase text-neutral-500">Contender</div>
+                                <div class="text-2xl font-bold">${fontA.name}</div>
+                            </div>
+                            ${isAWinner ? '<div class="text-4xl">🏆</div>' : ''}
+                        </div>
+                        <div class="text-xs font-space uppercase text-neutral-500">${fontA.category}</div>
+                        <div class="mt-4 text-sm font-space">${fontA.wins} total wins</div>
+                    </div>
+                    <div class="p-6 ${!isAWinner ? 'bg-yellow-50' : 'bg-white'}">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <div class="text-xs font-space uppercase text-neutral-500">Contender</div>
+                                <div class="text-2xl font-bold">${fontB.name}</div>
+                            </div>
+                            ${!isAWinner ? '<div class="text-4xl">🏆</div>' : ''}
+                        </div>
+                        <div class="text-xs font-space uppercase text-neutral-500">${fontB.category}</div>
+                        <div class="mt-4 text-sm font-space">${fontB.wins} total wins</div>
+                    </div>
+                </div>
+                <div class="p-6 border-t-4 border-black">
+                    <div class="text-xs font-space uppercase tracking-widest text-neutral-500 mb-4">Claude's Reasoning</div>
+                    <div class="reasoning-text text-sm text-neutral-700 bg-neutral-50 p-4 border-2 border-black">${formatReasoning(match.reasoning)}</div>
+                </div>
+            `;
+
+            document.getElementById('modal').classList.remove('hidden');
+            document.getElementById('modal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+            document.getElementById('modal').classList.remove('flex');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatReasoning(text) {
+            // First escape HTML
+            let formatted = escapeHtml(text);
+            // Bold: **text**
+            formatted = formatted.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+            // Boxed: \boxed{text}
+            formatted = formatted.replace(/\\boxed\{([^}]+)\}/g, '<span class="inline-block px-3 py-1 border-2 border-black bg-yellow-100 font-bold">$1</span>');
+            return formatted;
+        }
+
+        // Close modal on escape or backdrop click
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('modal')) closeModal();
+        });
+
+        // Sync standings height with right column
+        function syncHeights() {
+            const rightCol = document.getElementById('right-column');
+            const standingsContainer = document.getElementById('standings-container');
+            const standingsScroll = document.getElementById('standings-scroll');
+
+            if (window.innerWidth >= 1024) { // lg breakpoint
+                const rightHeight = rightCol.offsetHeight;
+                const headerHeight = standingsContainer.querySelector('.bg-neutral-100').offsetHeight;
+                standingsContainer.style.height = rightHeight + 'px';
+                standingsScroll.style.maxHeight = (rightHeight - headerHeight - 8) + 'px'; // 8 for border
+            } else {
+                standingsContainer.style.height = 'auto';
+                standingsScroll.style.maxHeight = '600px';
+            }
+        }
+
+        window.addEventListener('resize', syncHeights);
+
+        // Init
+        init();
+        // Sync heights after a short delay to let content render
+        setTimeout(syncHeights, 100);
+    </script>
+</body>
+</html>
